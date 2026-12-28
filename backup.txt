@@ -1,0 +1,320 @@
+{
+  "semantic_tokens": "combined",
+
+  "focus_follows_mouse": {
+    "enabled": false,
+  },
+
+  "bottom_dock_layout": "contained",
+
+  "completions": {
+    "lsp_insert_mode": "replace_suffix",
+  },
+
+  "colorize_brackets": true,
+
+  "code_lens": "on",
+
+  "always_treat_brackets_as_autoclosed": false,
+
+  "vim": {
+    "toggle_relative_line_numbers": false,
+  },
+
+  "toolbar": {
+    "code_actions": true,
+  },
+
+  "hover_popover_enabled": true,
+
+  "which_key": {
+    "enabled": false,
+  },
+
+  "vim_mode": false,
+
+  "file_types": {
+    "Assembly": ["asm", "s", "inc"],
+  },
+
+  "languages": {
+    "Assembly": {
+      "language_servers": ["asm-lsp"],
+    },
+
+    "Zig": {
+      "hard_tabs": false,
+
+      "inlay_hints": {
+        "show_background": true,
+      },
+
+      "colorize_brackets": true,
+    },
+  },
+
+  "edit_predictions": {
+    "provider": "zed",
+    "mode": "eager",
+  },
+
+  "cli_default_open_behavior": "new_window",
+
+  "disable_ai": true,
+
+  "proxy": "",
+
+  "git": {
+    "diff_base": "head",
+    "blame": {
+      "show_avatar": true,
+    },
+
+    "branch_picker": {
+      "show_author_name": true,
+    },
+
+    "inline_blame": {
+      "show_commit_summary": true,
+    },
+
+    "disable_git": false,
+  },
+
+  "git_panel": {
+    "show_count_badge": false,
+    "file_icons": false,
+    "tree_view": true,
+    "collapse_untracked_diff": false,
+    "sort_by": "path",
+    "group_by": "none",
+  },
+
+  "tab_bar": {
+    "show_pinned_tabs_in_separate_row": false,
+  },
+
+  "tabs": {
+    "show_diagnostics": "all",
+    "close_position": "right",
+    "file_icons": true,
+    "git_status": true,
+  },
+
+  "title_bar": {
+    "show_menus": false,
+    "show_branch_status_icon": true,
+  },
+
+  "status_bar": {
+    "show_active_file": true,
+    "active_encoding_button": "enabled",
+    "line_endings_button": true,
+  },
+
+  "cursor_shape": "bar",
+
+  "buffer_line_height": {
+    "custom": 1.4,
+  },
+
+  "icon_theme": {
+    "mode": "system",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme",
+  },
+
+  "terminal": {
+    "toolbar": {
+      "breadcrumbs": true,
+    },
+
+    "show_count_badge": false,
+
+    "font_size": 16.0,
+
+    "font_family": "JetBrains Mono",
+
+    "font_features": {
+      "calt": true,
+    },
+  },
+
+  "preview_tabs": {
+    "enable_preview_multibuffer_from_code_navigation": false,
+    "enable_preview_from_file_finder": false,
+    "enable_keep_preview_on_code_navigation": true,
+  },
+
+  "auto_signature_help": false,
+
+  "show_signature_help_after_edits": false,
+
+  "auto_indent": "syntax_aware",
+
+  "show_completions_on_input": true,
+
+  "minimap": {
+    "show": "always",
+  },
+
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000,
+    },
+  },
+
+  "buffer_font_family": "Lilex",
+
+  "buffer_font_features": {
+    "calt": true,
+  },
+
+  "base_keymap": "VSCode",
+
+  "ui_font_size": 20,
+
+  "buffer_font_size": 20,
+
+  "theme": {
+    "mode": "dark",
+    "light": "Ayu Light",
+    "dark": "Everforest Dark Hard (blur)",
+  },
+
+  "project_panel": {
+    "hide_hidden": false,
+    "hide_root": false,
+    "git_status_indicator": true,
+    "diagnostic_badges": false,
+    "bold_folder_labels": true,
+    "hide_gitignore": false,
+    "dock": "left",
+  },
+
+  "diagnostics": {
+    "include_warnings": false,
+    "inline": {
+      "enabled": true,
+    },
+  },
+
+  "format_on_save": "on",
+
+  "relative_line_numbers": "disabled",
+
+  "indent_guides": {
+    "enabled": true,
+  },
+
+  "soft_wrap": "none",
+
+  "show_edit_predictions": true,
+
+  "cursor_blink": false,
+
+  "scrollbar": {
+    "show": "always",
+  },
+
+  "inlay_hints": {
+    "show_background": false,
+    "enabled": true,
+  },
+
+  "lsp": {
+    "vtsls": {
+      "initialization_options": {
+        "vtsls": {
+          "autoUseWorkspaceTsdk": false,
+        },
+      },
+    },
+
+    "zls": {
+      "initialization_options": {
+        "enable_inlay_hints": true,
+        "inlay_hints_show_builtin": true,
+        "inlay_hints_exclude_single_argument": false,
+      },
+    },
+
+    "clangd": {
+      "binary": {
+        "arguments": [
+          "--query-driver=C:/msys64/ucrt64/bin/*.exe",
+          "--completion-style=detailed",
+          "--function-arg-placeholders=true",
+          "--inlay-hints=true",
+        ],
+      },
+    },
+
+    "gopls": {
+      "initialization_options": {
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true,
+        },
+      },
+    },
+
+    "jdtls": {
+      "settings": {
+        "java_home": "C:/Program Files/Java/jdk-25",
+      },
+    },
+  },
+
+  "experimental.theme_overrides": {
+    "syntax": {
+      "keyword": {
+        "color": "#BB9AF7",
+        "font_style": "italic",
+      },
+      "comment": {
+        "color": "#565F89",
+        "font_style": "italic",
+      },
+      "comment.doc": {
+        "color": "#565F89",
+        "font_style": "italic",
+      },
+      "function": {
+        "color": "#7AA2F7",
+      },
+      "function.method": {
+        "color": "#7AA2F7",
+      },
+      "type": {
+        "color": "#2AC3DE",
+      },
+      "constructor": {
+        "color": "#2AC3DE",
+      },
+      "string": {
+        "color": "#9ECE6A",
+      },
+      "number": {
+        "color": "#FF9E64",
+      },
+      "variable": {
+        "color": "#C0CAF5",
+      },
+      "variable.special": {
+        "color": "#E0AF68",
+      },
+      "property": {
+        "color": "#73DACA",
+      },
+      "operator": {
+        "color": "#89DDFF",
+      },
+    },
+  },
+}

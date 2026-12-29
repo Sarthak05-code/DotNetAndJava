@@ -1,74 +1,103 @@
-﻿namespace DotnetWorks;
+﻿
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 class Program
 {
-    // fcfs deadline scheduling o algo
     static void Main()
     {
-        int n = 0;
+        ProcessData(10, 20, 30, 40, 50);
+        ProcessData("Java", "C#", "Go", "Rust");
+        ProcessData(1.2, 3.4, 5.6, 7.8);
 
-        double average_turn_around_time = 0.0;
-        double average_waiting_time = 0.0;
+        ProcessData<int>();
 
-        Console.Write("Enter Number of Process: ");
-        if (int.TryParse(Console.ReadLine(), out int num))
+        List<int> numbers = [100, 200, 300, 400];
+
+        ProcessList(numbers);
+
+        FindElement(numbers, 300);
+        FindElement(numbers, 999);
+
+        Console.WriteLine(GetMaximum(10, 20, 30));
+        Console.WriteLine(GetMaximum("Sarthak" , "Sagar" , "Sneha"));
+        Console.WriteLine(GetMaximum(10.2, 20.4, 30.6));
+    }
+
+    static void ProcessData<T>(params T[] items)
+        where T : notnull
+    {
+        DisplayData(items);
+    }
+
+    static void DisplayData<T>(IEnumerable<T> items)
+    {
+        T[] data = [.. items];
+
+        Console.WriteLine($"Current Data Type -> {typeof(T).Name}");
+        Console.WriteLine($"Number of elements: {data.Length}");
+
+        foreach (var item in data)
         {
-            n = num;
+            Console.Write($"{item} ");
         }
 
-        if (n <= 0)
-        {
-            Console.WriteLine("Enter a positive Number: ");
-            return;
-        }
-        double[] waitingTime = new double[n];
-        double[] burstTime = new double[n];
-        double[] turnAroundTime = new double[n];
+        Console.WriteLine();
 
-        // store the burst time entered by the user.
-        // Instead of continue, loop until valid:
-        for (var i = 0; i < n; ++i)
+        if (data.Length > 0)
         {
-            double correct;
-            do
+            Console.WriteLine(
+                $"First Element: {data[0]} and Last Element: {data[^1]}"
+            );
+        }
+        else
+        {
+            Console.WriteLine("Collection is empty.");
+        }
+
+        Console.WriteLine();
+    }
+
+    static void FindElement<T>(IEnumerable<T> values, T needle)
+    {
+        if (values.Contains(needle))
+        {
+            Console.WriteLine($"The value {needle} exists.");
+        }
+        else
+        {
+            Console.WriteLine($"The value {needle} doesn't exist.");
+        }
+    }
+
+    static void ProcessList<T>(List<T> values)
+    {
+        Console.WriteLine("Printing via Process List");
+        DisplayData(values);
+    }
+
+    static T? GetMaximum<T>(params T[] values) where T : IComparable<T>
+    {
+        using var enumerator = values.AsEnumerable().GetEnumerator();
+
+        if (!enumerator.MoveNext())
+        {
+            Console.WriteLine("Your list is empty");
+            return default; // Returns null for reference types, or 0/false for value types
+        }
+
+        T max = enumerator.Current;
+
+        while (enumerator.MoveNext())
+        {
+            // If the current item is greater than max, CompareTo returns a value > 0
+            if (enumerator.Current.CompareTo(max) > 0)
             {
-                Console.Write($"BurstTime : {i + 1} -> ");
-                if (!double.TryParse(Console.ReadLine(), out correct) || correct < 0)
-                {
-                    Console.WriteLine("Enter a correct number");
-                    correct = -1;
-                }
-            } while (correct < 0);
-            burstTime[i] = correct;
-        }
-        waitingTime[0] = 0; // init the wt with a zero in zero index.
-        // calculate waiting time.
-        for (var i = 1; i < n; ++i) // since index 0 is at 0, we start from 1 to 4
-        {
-            waitingTime[i] = waitingTime[i - 1] + burstTime[i - 1];
+                max = enumerator.Current;
+            }
         }
 
-        // calculate the turn around time.
-        for (var i = 0; i < n; ++i)
-        {
-            turnAroundTime[i] = waitingTime[i] + burstTime[i];
-            average_turn_around_time += turnAroundTime[i]; // store the values of each turnaroundtime
-            average_waiting_time += waitingTime[i]; // same for waiting time
-        }
-
-
-
-        Console.WriteLine("Process\t  BurstTime\tWaitingTime\tTurnAroundTime");
-        for (var i = 0; i < n; ++i)
-        {
-            Console.WriteLine(i + "\t\t" + burstTime[i] + "\t\t" + waitingTime[i] + "\t\t" + turnAroundTime[i]);
-        }
-
-        Console.WriteLine("Total TurnAroundTime : " + average_turn_around_time);
-        Console.WriteLine("Total WaitingTime : " + average_waiting_time);
-        Console.WriteLine("Average TurnAroundTime is : " + (average_turn_around_time / n));
-        Console.WriteLine("Average WaitingTime is : " + average_waiting_time / n);
-
-
+        return max;
     }
 }
